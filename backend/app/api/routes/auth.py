@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from app.schemas.profile import SignUpRequest, ProfileCreate # Just email and password
-from app.db.supabase import supabase
+from app.db.supabase import supabase, create_supabase_client
 auth_router = APIRouter()
 
 @auth_router.get("/home")
@@ -14,7 +14,8 @@ def login_status():
 @auth_router.post("/login")
 def login_user(request: SignUpRequest):
     try:
-        auth_response = supabase.auth.sign_in_with_password({
+        auth_client = create_supabase_client()
+        auth_response = auth_client.auth.sign_in_with_password({
             "email": request.email,
             "password": request.password,
         })
@@ -41,8 +42,9 @@ def login_user(request: SignUpRequest):
 @auth_router.post("/signup", status_code=status.HTTP_201_CREATED)
 def sign_up_user(request: SignUpRequest):
     try:
-        # Create the user in Supabase Auth ONLY
-        auth_response = supabase.auth.sign_up({
+        # Create the user in Supabase Auth ONLY using a dedicated per-request client
+        auth_client = create_supabase_client()
+        auth_response = auth_client.auth.sign_up({
             "email": request.email,
             "password": request.password
         })
