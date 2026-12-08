@@ -82,9 +82,6 @@ export default function Dashboard({ navigateTo, userId }) {
           </div>
 
           <div className="flex gap-4 pt-2">
-            <Button type="button" onClick={() => navigateTo("signup")} className="w-1/3">
-              Go back
-            </Button>
             <Button type="submit" loading={loading} className="w-2/3">
               Finish setup
             </Button>

@@ -21,6 +21,7 @@ export function useProfileForm(userId, onSuccess) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    if (loading) return;
 
     const { name, age, weight, height } = formData;
 

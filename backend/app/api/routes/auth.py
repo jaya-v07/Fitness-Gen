@@ -85,7 +85,7 @@ def create_user_profile(request: ProfileCreate):
             "goal": request.goal,
             "experience": request.exp
         }
-        response = supabase.table("profiles").insert(profile_payload).execute()
+        response = supabase.table("profiles").upsert(profile_payload, on_conflict="id").execute()
         return {"status": "success", "profile_data": response.data[0]}
         
     except Exception as e:

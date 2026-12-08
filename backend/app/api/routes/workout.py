@@ -20,7 +20,7 @@ def generate_workout(request: WorkoutRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error generating workout: {str(e)}")
 #get workout by user id
-
+#show on 'my plans' button
 @router.get("/{user_id}", response_model=WorkoutResponse, status_code=status.HTTP_200_OK)
 def get_workout(user_id: str):
     try:

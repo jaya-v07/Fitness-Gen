@@ -3,6 +3,7 @@ import './index.css';
 import Home from './pages/home';
 import Signup from './pages/signup';
 import Dashboard from './pages/Dashboard';
+import WelcomeBack from './pages/WelcomeBack';
 import Navbar from './components/Navbar';
 
 const App = () => {
@@ -12,7 +13,8 @@ const App = () => {
     const pages = {
       home: <Home navigateTo={setCurrentPage} />,
       signup: <Signup navigateTo={setCurrentPage} onAuthenticated={setUserId} />,
-      dashboard: <Dashboard navigateTo={setCurrentPage} userId={userId} />
+      dashboard: <Dashboard navigateTo={setCurrentPage} userId={userId} />,
+      welcomeBack: <WelcomeBack />,
     }
   return (
     <div className="min-h-screen">
@@ -25,4 +27,3 @@ const App = () => {
   );
 }
 export default App;
-

@@ -17,7 +17,9 @@ const Signup = ({ navigateTo, onAuthenticated }) => {
         ? await api.signUp({ email, password })
         : await api.login({ email, password });
       onAuthenticated(response.user_id);
-      navigateTo("dashboard");
+      // New accounts need to complete their fitness profile. Returning users
+      // should never be sent back through the onboarding form.
+      navigateTo(mode === "signup" ? "dashboard" : "welcomeBack");
     } catch (err) {
       setError(
         err.response?.data?.detail ||
